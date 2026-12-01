@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manoop M · Portfolio</title>
+<meta name="description" content="Manoop M — Multi-cloud & DevOps engineer (AWS, Azure, GCP). Projects, GitHub, articles and a few small games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, regal, nocturnal — an epic told by lamplight
+   IDEA: the night before the crossing — gold line-art on a temple-night sky
+   PICTURE: crescent moon, a drawn bow aimed at it, AWS/Azure/GCP as constellations, a row of lit diyas
+   COLOUR and TYPE: indigo night, temple gold, lamp-flame coral; Marcellus + Hind
+   LAYOUT: full-bleed night scene, gold line borders, games in a gilded frame */
+:root{color-scheme:dark;
+--bg:#0c0a1d;--ink:#f6ecd8;--soft:#b9adc9;--red:#ef7a55;--gold:#d9a94a;--teal:#a9b8ff;
+--card:#15122b;--line:#2c2550;--hero:#f6ecd8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}h3{font-size:22px}
+a{color:var(--red)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kanda{color:var(--teal);font-weight:600;font-size:15px;margin:0 0 6px}
+.lede{color:var(--soft);max-width:62ch;margin:12px 0 0}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px);max-width:none}
+nav .me{font-family:Marcellus,serif;font-size:22px;color:var(--red);text-decoration:none;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:var(--line)}
+/* mural border */
+.mural{height:18px;background:
+radial-gradient(circle at 50% 50%,var(--gold) 0 2.5px,transparent 3.5px) 0 50%/24px 18px repeat-x,
+linear-gradient(var(--gold),var(--gold)) 0 2px/100% 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 15px/100% 1px no-repeat;opacity:.75}
+.mural.flip{transform:scaleY(-1)}
+/* hero */
+.hero{position:relative;min-height:min(92vh,760px);display:flex;flex-direction:column;overflow:hidden;color:var(--hero)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(40px,8vw,110px) max(5vw,16px) 0;max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(58px,11vw,128px);line-height:.95}
+.hero p{font-size:clamp(18px,2.2vw,22px);max-width:34ch;margin:14px 0 22px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;color:inherit;background:transparent;font:inherit;font-weight:600;cursor:pointer}
+.btn.solid{background:var(--gold);color:#0c0a1d;border-color:var(--gold)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.tw{animation:tw 3.2s ease-in-out infinite}.flame{animation:fl 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tw{50%{opacity:.25}}@keyframes fl{30%{transform:scale(.9,1.08)}60%{transform:scale(1.05,.94) skewX(3deg)}}
+@media(prefers-reduced-motion:reduce){.tw,.flame{animation:none}html{scroll-behavior:auto}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.facts b{display:block;color:var(--red);font-size:14px}
+/* skills */
+.setu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:28px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.grp h3{font-size:20px;color:var(--teal)}
+.rocks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rock{padding:7px 14px;border-radius:46% 54% 50% 50%/60% 55% 45% 40%;background:#201a3c;border:1px solid #3a3060;font-weight:600;font-size:15px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #000}
+.card p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:#231d40;color:#e9c77e;font-weight:600}
+.card a.go{font-weight:600;text-decoration:none}
+.glyph{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#201a3c}
+.glyph svg{width:26px;height:26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 18px}
+.stats b{font-family:Marcellus,serif;font-size:30px;color:var(--red);display:block;line-height:1.1}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* articles */
+.arts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:2px}
+.arts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:18px 4px;border-bottom:1px dashed var(--line);text-decoration:none;color:var(--ink)}
+.arts a:hover h3{color:var(--red)}
+.arts small{color:var(--soft);white-space:nowrap}
+/* games */
+.games{background:#07060f;color:#fbeedd}
+.games .kanda{color:var(--gold)}.games .lede{color:#e5c9b0}
+.temple{margin-top:26px;border-radius:26px;padding:clamp(14px,2.5vw,26px);background:#110e22;border:3px solid var(--gold);box-shadow:inset 0 0 0 6px #110e22,inset 0 0 0 8px #c62d1f}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#ffe2a6;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#3a0b04}
+.panel[hidden]{display:none}
+.hud{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:10px;font-weight:600}
+.hud .btn{min-height:44px;padding:6px 18px;color:#ffe2a6}
+.hud output{color:#ffe2a6}
+canvas#bow{width:100%;aspect-ratio:2/1;max-height:440px;display:block;border-radius:16px;background:#120e28;cursor:crosshair;touch-action:manipulation}
+.howto{font-size:15px;color:#e5c9b0;margin:10px 0 0}
+.bridge{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;padding:12px;border-radius:16px;background:linear-gradient(#1b1440,#0c0a1d);border:1px solid #3a3060;align-items:center}
+.bridge:empty::before{content:"The sea is waiting for its first stone…";color:#9fd3d6;font-size:15px}
+.pile{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pile button,.bridge span{min-height:46px;padding:8px 16px;border-radius:46% 54% 50% 50%/60% 55% 45% 40%;border:2px solid #c9a66b;background:#ead9b8;color:#3a0b04;font:inherit;font-weight:700;cursor:pointer}
+.bridge span{background:#cfd8d4;border-color:#8fa9a4;cursor:default}
+.pile button:disabled{visibility:hidden}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.forest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.forest button{aspect-ratio:1.25;border-radius:18px;border:2px solid #2b6b3d;background:radial-gradient(circle at 50% 75%,#1f5a30,#0f3a1d);cursor:pointer;padding:6px;display:grid;place-items:center}
+.forest svg{width:80%;height:80%}
+.msg{min-height:1.6em;margin-top:12px;color:#ffe2a6;font-weight:600}
+/* contact */
+.contact{text-align:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.links .btn{color:var(--ink)}
+footer{text-align:center;padding:22px 16px 34px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}nav .me{display:none}nav .scroll{margin-left:0}}
+@media(max-width:600px){#cons,.bowart{opacity:.3}body{font-size:16px}.arts a{grid-template-columns:minmax(0,1fr)}.hero{min-height:640px}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><a class="me" href="#top">Manoop M</a>
+<div class="scroll"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#github">GitHub</a><a href="#articles">Articles</a><a href="#play">Games</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero" id="top">
+<svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="night" cx="72%" cy="28%" r="85%"><stop offset="0" stop-color="#2a1f5c"/><stop offset=".5" stop-color="#151036"/><stop offset="1" stop-color="#0c0a1d"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#f3d58a" stop-opacity=".35"/><stop offset="1" stop-color="#f3d58a" stop-opacity="0"/></radialGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+<mask id="cres"><rect width="1200" height="640" fill="#fff"/><circle cx="1012" cy="118" r="62" fill="#000"/></mask>
+<g id="diya"><ellipse cx="0" cy="-6" rx="46" ry="34" fill="url(#lamp)"/><path d="M-26 0 q26 22 52 0 l-8 -6 h-36z" fill="#b5652b"/><path d="M-26 0 q26 22 52 0" fill="none" stroke="#f0c46a" stroke-width="2"/><path class="flame" d="M0 -6 q-9 -12 0 -30 q9 18 0 30z" fill="#ffcf6b"/><path class="flame" d="M0 -9 q-4 -7 0 -16 q4 9 0 16z" fill="#fff4cf"/></g>
+</defs>
+<rect width="1200" height="640" fill="url(#night)"/>
+<g id="stars" fill="#fff6dc"></g>
+<circle cx="980" cy="140" r="190" fill="url(#halo)"/>
+<circle cx="980" cy="140" r="76" fill="#f3d58a" mask="url(#cres)"/>
+<g id="cons" stroke="#d9a94a" stroke-opacity=".55" stroke-width="1.4" fill="#f6e2a8" font-family="Marcellus,serif" font-size="22"></g>
+<g class="bowart" fill="none" stroke="#d9a94a" stroke-linecap="round">
+<path d="M760 610 Q640 420 760 230" stroke-width="7"/>
+<path d="M760 230 l-10 -14 M760 610 l-10 14" stroke-width="5"/>
+<path d="M760 230 L748 420 L760 610" stroke="#f6ecd8" stroke-opacity=".6" stroke-width="1.6"/>
+<path d="M748 420 L905 225" stroke-width="3"/>
+<path d="M905 225 l-20 6 m20 -6 l-6 20" stroke-width="3.5"/>
+<path d="M748 420 l-14 4 m14 -4 l-4 14 M756 410 l-14 4 m14 -4 l-4 14" stroke="#ef7a55" stroke-width="2.5"/>
+</g>
+<path d="M0 588 H1200" stroke="#d9a94a" stroke-opacity=".5"/>
+<g id="lamps"></g>
+</svg>
+<div class="txt">
+<p class="kanda" style="color:var(--gold)">Bāla Kāṇḍa · the beginning</p>
+<h1>Manoop M</h1>
+<p>Multi-cloud &amp; DevOps engineer across AWS, Azure and GCP. I build pipelines, run Kubernetes in the cloud, and teach others to cross the same bridge.</p>
+<div class="btns">
+<a class="btn solid" data-link="github" href="#"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+<a class="btn" data-link="linkedin" href="#"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>LinkedIn</a>
+<a class="btn" href="#play">Play a game</a>
+</div>
+</div>
+</header>
+<div class="mural"></div>
+
+<section class="band" id="about"><div class="wrap about">
+<div>
+<p class="kanda">Ayodhyā Kāṇḍa · about me</p>
+<h2>Multi-cloud engineer by practice, teacher by habit</h2>
+<p class="lede">I work across the whole DevOps path — Linux, Git, Docker, Kubernetes, Terraform and CI/CD — on all three major clouds: AWS, Azure and GCP. That means Kubernetes clusters, CI/CD with GitHub Actions and Azure Pipelines, and infrastructure as code with Terraform that works wherever the workload lives.</p>
+<p class="lede">I also design DevOps curricula and teach them. Every project on this page started as something I had to make work for real before I could explain it to a room full of students — which is why most of them come with the troubleshooting written down.</p>
+</div>
+<ul class="facts">
+<li><b>Clouds</b>AWS · Azure · GCP</li><li><b>Focus</b>Kubernetes, CI/CD pipelines, multi-cloud Terraform</li>
+<li><b>Teaching</b>Linux, Docker, Kubernetes, cloud and CI/CD — curriculum, labs and assessments</li>
+<li><b>Writing</b>Medium articles and LinkedIn architecture explainers</li>
+<li><b>Find me</b>GitHub <a data-link="github" href="#">manoop98</a> · Docker Hub <a data-link="dockerhub" href="#">manoopm</a></li>
+</ul>
+</div></section>
+
+<section class="band" id="skills" style="padding-top:0"><div class="wrap">
+<p class="kanda">Kiṣkindhā Kāṇḍa · gathering the army</p>
+<h2>The stones of my Setu</h2>
+<p class="lede">Every bridge needs stones that float. These are the ones I build with.</p>
+<div class="setu" id="skillGrid"></div>
+</div></section>
+<div class="mural"></div>
+
+<section class="band" id="work"><div class="wrap">
+<p class="kanda">Yuddha Kāṇḍa · battles won</p>
+<h2>Projects</h2>
+<p class="lede">Real builds — deployed, broken, fixed, and then taught.</p>
+<div class="grid" id="projects"></div>
+</div></section>
+
+<section class="band" id="github" style="padding-top:0"><div class="wrap">
+<p class="kanda">Sundara Kāṇḍa · the leap</p>
+<h2>Live from GitHub</h2>
+<p class="lede">My latest public repositories, pulled straight from GitHub.</p>
+<div class="stats" id="ghStats"></div>
+<div class="grid" id="repos"></div>
+<p class="note" id="ghNote"></p>
+</div></section>
+<div class="mural"></div>
+
+<section class="band" id="articles"><div class="wrap">
+<p class="kanda">Uttara Kāṇḍa · the telling</p>
+<h2>Articles &amp; posts</h2>
+<p class="lede">Explainers on Kubernetes, cloud architecture and deployment strategies.</p>
+<ul class="arts" id="arts"></ul>
+</div></section>
+
+<div class="mural flip"></div>
+<section class="band games" id="play"><div class="wrap">
+<p class="kanda">Krīḍā · play a while</p>
+<h2>Three small games</h2>
+<p class="lede">Take a break before you go. Best scores stay in your browser.</p>
+<div class="temple">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="g1">Kodanda archery</button>
+<button role="tab" aria-selected="false" data-tab="g2">Build the Setu</button>
+<button role="tab" aria-selected="false" data-tab="g3">Catch the golden deer</button>
+</div>
+<div class="panel" id="g1">
+<div class="hud"><output id="aScore">Score 0</output><output id="aLeft">Arrows 10</output><output id="aBest">Best 0</output><button class="btn" id="aStart">New round</button></div>
+<canvas id="bow" width="800" height="400" aria-label="Archery game: tap to shoot arrows at the moving target"></canvas>
+<p class="howto">Tap the field (or press Space) to loose an arrow. The target carries a production bug — hit the gold centre for 3 points.</p>
+</div>
+<div class="panel" id="g2" hidden>
+<div class="hud"><output id="sTime">Time 0.0s</output><output id="sMiss">Slips 0</output><output id="sBest">Best —</output><button class="btn" id="sStart">Shuffle stones</button></div>
+<div class="bridge" id="bridge"></div>
+<div class="pile" id="pile"></div>
+<p class="msg" id="sMsg">Lay the stones of a CI/CD pipeline in the right order to reach Lanka.</p>
+</div>
+<div class="panel" id="g3" hidden>
+<div class="hud"><output id="dScore">Caught 0</output><output id="dTime">30s</output><output id="dBest">Best 0</output><button class="btn" id="dStart">Enter the forest</button></div>
+<div class="forest" id="forest"></div>
+<p class="msg" id="dMsg">The golden deer appears for a moment. Catch it as many times as you can in 30 seconds.</p>
+</div>
+</div>
+</div></section>
+<div class="mural"></div>
+
+<section class="band contact" id="contact"><div class="wrap">
+<p class="kanda">Let's talk</p>
+<h2>Building something on the cloud?</h2>
+<p class="lede" style="margin-inline:auto">Open to DevOps and platform roles, collaborations and training conversations.</p>
+<div class="links">
+<a class="btn" data-link="linkedin" href="#">LinkedIn</a>
+<a class="btn" data-link="github" href="#">GitHub</a>
+<a class="btn" data-link="dockerhub" href="#">Docker Hub</a>
+<a class="btn" data-link="medium" href="#">Medium</a>
+</div>
+</div></section>
+<footer>© <span id="yr"></span> Manoop M</footer>
+
+<script>
+{
+/* ======= EDIT THESE ======= */
+const CONFIG={
+  github:'manoop98',
+  dockerhub:'manoopm',
+  linkedin:'https://www.linkedin.com/in/manoopmadhu/',
+  medium:'manooppta' /* your Medium username without @ — fills Articles automatically when set */
+};
+const ARTICLES=[ /* shown when medium is empty; put your real links in url */
+ {title:'ReplicaSet vs ReplicationController: what kubectl api-resources tells you',where:'Medium',url:''},
+ {title:'Azure Load Balancer: four ways to distribute traffic',where:'LinkedIn',url:''},
+ {title:'Blue-Green deployments on Azure with Front Door',where:'LinkedIn',url:''},
+ {title:'Canary releases on Azure, step by step',where:'LinkedIn',url:''}
+];
+/* ========================== */
+const SKILLS=[
+ ['AWS',['EC2','VPC','IAM','S3','Load Balancers','Auto Scaling']],
+ ['Azure',['AKS','Virtual Networks & NSG','Key Vault','Azure Monitor','Azure DevOps']],
+ ['GCP',['Compute Engine','Cloud Storage','IAM','VPC networking']],
+ ['Containers',['Docker','Docker Compose','Docker Swarm','Kubernetes','Helm','k3s']],
+ ['Infrastructure as code',['Terraform','Terragrunt','Ansible']],
+ ['CI/CD',['GitHub Actions','Azure Pipelines','Azure DevOps','Git']],
+ ['Foundations',['Linux administration','Networking','Bash','Python']]
+];
+const PROJECTS=[
+ {t:'PracticeHub',d:'Daily MCQ practice platform for students, with streaks and leaderboards. Live in production.',tags:['Next.js','Supabase','Vercel'],url:'https://practicehub-six.vercel.app/',cta:'Open the live app',g:'spark'},
+ {t:'Prime Video clone on AKS',d:'Three-tier streaming site (frontend, backend, MySQL), containerised with Docker and shipped by an Azure DevOps pipeline to AKS.',tags:['Docker','Azure DevOps','AKS','MySQL'],url:'https://github.com/manoop98/primevideo',g:'ship'},
+ {t:'NexPay',d:'Payment-processing SaaS concept with four microservices — a capstone that ties every stage of a DevOps curriculum together on Azure, with infra in Terragrunt.',tags:['Microservices','Terragrunt','Azure'],g:'stack'},
+ {t:'Terraform on AWS: ALB + Auto Scaling',d:'Nginx fleet behind an Application Load Balancer with an Auto Scaling Group, provisioned end to end with Terraform.',tags:['AWS','Terraform','ALB','ASG'],url:'https://github.com/manoop98/terraform-aws-alb-asg-nginx',g:'stack'},
+ {t:'FinVault Banking',d:'Kubernetes learning project run on k3s and AKS, with the real-world troubleshooting documented along the way.',tags:['Kubernetes','AKS','k3s'],url:'https://github.com/manoop98/FinVault-Banking-Project',g:'wheel'},
+ {t:'ShopDock',d:'Complete e-commerce app built with Docker for hands-on container practice.',tags:['Docker','Compose'],g:'ship'},
+ {t:'Dockerised ML apps',d:'Sentiment analysis (RoBERTa + Flask) and activity detection (YOLOv8) packaged with optimised multi-stage Dockerfiles and Compose.',tags:['Docker','Multi-stage','ML'],g:'stack'},
+ {t:'DevOps: Zero to Hero',d:'A 74-page book and a 93-episode video curriculum across Linux, Docker, Kubernetes, Ansible and Terraform.',tags:['Curriculum','Teaching'],g:'book'}
+];
+const GL={
+ spark:'<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#c62d1f"/>',
+ ship:'<path d="M3 15h18l-3 5H6zM6 9h4v4H6zm5 0h4v4h-4zm-5-5h4v4H6z" fill="#0d5c66"/>',
+ stack:'<path d="m12 2 10 5-10 5L2 7zm-7.5 8.8L12 14.5l7.5-3.7L22 12l-10 5L2 12zm0 5L12 19.5l7.5-3.7L22 17l-10 5-10-5z" fill="#c62d1f"/>',
+ wheel:'<circle cx="12" cy="12" r="8" fill="none" stroke="#0d5c66" stroke-width="2.5"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" stroke="#0d5c66" stroke-width="2"/>',
+ book:'<path d="M4 4h7a2 2 0 0 1 1 .3A2 2 0 0 1 13 4h7v15h-7a1 1 0 0 0-1 1 1 1 0 0 0-1-1H4z" fill="#e3a21a"/>'
+};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('mm-'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('mm-'+k,JSON.stringify(v))}catch{}}};
+const LINKS={github:'https://github.com/'+CONFIG.github,dockerhub:'https://hub.docker.com/u/'+CONFIG.dockerhub,linkedin:CONFIG.linkedin,medium:CONFIG.medium?'https://medium.com/@'+CONFIG.medium:'https://medium.com/'};
+document.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];a.target='_blank';a.rel='noopener'});
+$('#yr').textContent=new Date().getFullYear();
+
+/* hero night sky */
+{let r=7,rnd=()=>(r=(r*9301+49297)%233280)/233280,h='';
+ for(let i=0;i<110;i++){const x=rnd()*1200,y=rnd()*560,z=rnd();h+=`<circle class="${z>.7?'tw':''}" style="animation-delay:${(-rnd()*3).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(z*1.6+.4).toFixed(2)}" opacity="${(.35+z*.6).toFixed(2)}"/>`}
+ $('#stars').innerHTML=h;
+ const C=[['AWS',[[560,70],[600,48],[640,72],[630,110],[585,106]],[600,146]],['Azure',[[960,440],[1000,410],[1040,435],[1028,475]],[1000,512]],['GCP',[[1030,262],[1065,234],[1100,262],[1085,300],[1045,296]],[1065,336]]];
+ $('#cons').innerHTML=C.map(([n,p,l])=>`<polyline fill="none" points="${p.map(q=>q.join(',')).join(' ')}"/>${p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" stroke="none"/>`).join('')}<text x="${l[0]}" y="${l[1]}" text-anchor="middle" stroke="none">${n}</text>`).join('');
+ $('#lamps').innerHTML=[60,190,320,450,580,1010,1140].map((x,i)=>`<use href="#diya" x="${x}" y="600" style="--d:${i}"/>`).join('');}
+
+$('#skillGrid').innerHTML=SKILLS.map(([g,a])=>`<div class="grp"><h3>${esc(g)}</h3><div class="rocks">${a.map(s=>`<span class="rock">${esc(s)}</span>`).join('')}</div></div>`).join('');
+$('#projects').innerHTML=PROJECTS.map(p=>`<article class="card"><div class="glyph"><svg viewBox="0 0 24 24">${GL[p.g]}</svg></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><a class="go" target="_blank" rel="noopener" href="${esc(p.url||LINKS.github)}">${esc(p.cta||'See on GitHub')} →</a></article>`).join('');
+
+/* GitHub live */
+const repoCard=r=>`<article class="card"><h3>${esc(r.name)}</h3><p>${esc(r.description||'No description yet.')}</p><div class="tags">${r.language?`<span>${esc(r.language)}</span>`:''}<span>★ ${esc(r.stargazers_count)}</span><span>Updated ${esc(new Date(r.pushed_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</span></div><a class="go" target="_blank" rel="noopener" href="${esc(r.html_url)}">Open repo →</a></article>`;
+Promise.all([fetch('https://api.github.com/users/'+CONFIG.github),fetch(`https://api.github.com/users/${CONFIG.github}/repos?per_page=100&sort=pushed`)])
+.then(rs=>Promise.all(rs.map(r=>{if(!r.ok)throw 0;return r.json()})))
+.then(([u,repos])=>{
+  const own=repos.filter(r=>!r.fork);
+  const stars=own.reduce((a,r)=>a+r.stargazers_count,0);
+  $('#ghStats').innerHTML=[['Public repos',u.public_repos],['Followers',u.followers],['Stars earned',stars]].map(([k,v])=>`<div><b>${esc(v)}</b>${esc(k)}</div>`).join('');
+  $('#repos').innerHTML=own.slice(0,6).map(repoCard).join('');
+}).catch(()=>{$('#ghNote').innerHTML=`Live repositories appear here once the site is hosted. Meanwhile, <a target="_blank" rel="noopener" href="${esc(LINKS.github)}">browse them on GitHub →</a>`});
+
+/* Articles */
+const drawArts=list=>{$('#arts').innerHTML=list.map(a=>`<li><a target="_blank" rel="noopener" href="${esc(a.url||(a.where==='LinkedIn'?LINKS.linkedin:LINKS.medium))}"><h3>${esc(a.title)}</h3><small>${esc(a.where)}${a.date?' · '+esc(a.date):''} →</small></a></li>`).join('')};
+drawArts(ARTICLES);
+if(CONFIG.medium)fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://medium.com/feed/@'+CONFIG.medium))
+ .then(r=>r.json()).then(j=>{if(j.items&&j.items.length)drawArts(j.items.slice(0,8).map(i=>({title:i.title,url:i.link,where:'Medium',date:new Date(i.pubDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})})).concat(ARTICLES.filter(a=>a.where!=='Medium')))}).catch(()=>{});
+
+/* tabs */
+const tabs=[...document.querySelectorAll('[data-tab]')];
+let active='g1';
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);$('#'+t.dataset.tab).hidden=!on});active=b.dataset.tab;}));
+
+/* ===== Game 1: Kodanda archery ===== */
+const cv=$('#bow'),cx=cv.getContext('2d'),W=800,H=400;
+const BUGS=['CrashLoopBackOff','OOMKilled','ImagePullBackOff','502 Bad Gateway','Disk full','Expired cert','Merge conflict','Pending pod'];
+let A={score:0,left:10,arrows:[],t:0,bug:0,flash:0,over:true,pops:[]};let aBest=store.get('archery',0);
+$('#aBest').textContent='Best '+aBest;
+const ty=()=>H/2+Math.sin(A.t*(0.022+A.score*0.0012))*130;
+function aReset(){A={score:0,left:10,arrows:[],t:0,bug:Math.floor(Math.random()*BUGS.length),flash:0,over:false,pops:[]};aHud()}
+function aHud(){$('#aScore').textContent='Score '+A.score;$('#aLeft').textContent='Arrows '+A.left}
+function shoot(){if(A.over){aReset();return}if(A.left<=0||A.arrows.length)return;A.left--;A.arrows.push({x:118,y:H/2});aHud()}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&active==='g1'&&cv.getBoundingClientRect().top<innerHeight&&cv.getBoundingClientRect().bottom>0){e.preventDefault();shoot()}});
+$('#aStart').addEventListener('click',aReset);
+function drawBow(){
+  cx.save();cx.translate(90,H/2);
+  cx.strokeStyle='#d9a94a';cx.lineWidth=8;cx.lineCap='round';
+  cx.beginPath();cx.moveTo(0,-120);cx.quadraticCurveTo(70,0,0,120);cx.stroke();
+  cx.strokeStyle='#e3a21a';cx.lineWidth=4;cx.beginPath();cx.moveTo(10,-36);cx.lineTo(18,0);cx.lineTo(10,36);cx.stroke();
+  cx.strokeStyle='#fff4d6';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,-120);cx.lineTo(A.arrows.length?0:-18,0);cx.lineTo(0,120);cx.stroke();
+  if(!A.arrows.length&&A.left>0&&!A.over)drawArrow(-18+90,0,true);
+  cx.restore();
+}
+function drawArrow(x,y,local){const X=local?x-90:x;cx.strokeStyle='#f6ecd8';cx.lineWidth=4;cx.beginPath();cx.moveTo(X,y);cx.lineTo(X+78,y);cx.stroke();cx.fillStyle='#c0c7c9';cx.beginPath();cx.moveTo(X+92,y);cx.lineTo(X+76,y-8);cx.lineTo(X+76,y+8);cx.fill();cx.fillStyle='#c62d1f';cx.beginPath();cx.moveTo(X,y);cx.lineTo(X+14,y-8);cx.lineTo(X+14,y+8);cx.fill()}
+function aFrame(){
+  if(active==='g1'){
+    if(!A.over)A.t++;
+    const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#241a52');g.addColorStop(1,'#0c0a1d');
+    cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    cx.fillStyle='rgba(243,213,138,.18)';cx.beginPath();cx.arc(420,60,90,0,7);cx.fill();cx.fillStyle='#f3d58a';cx.beginPath();cx.arc(420,60,26,0,7);cx.fill();
+    const y=ty(),X=690;
+    [[54,'#fff4d6'],[40,'#c62d1f'],[26,'#fff4d6'],[13,'#e3a21a']].forEach(([r,c])=>{cx.fillStyle=c;cx.beginPath();cx.arc(X,y,r,0,7);cx.fill()});
+    cx.strokeStyle='#d9a94a';cx.lineWidth=3;cx.beginPath();cx.arc(X,y,54,0,7);cx.stroke();
+    cx.font='600 18px Hind,sans-serif';cx.textAlign='center';cx.fillStyle='#f6ecd8';cx.fillText(BUGS[A.bug],X,y<110?y+82:y-66);
+    drawBow();
+    A.arrows.forEach(a=>{a.x+=14;drawArrow(a.x,a.y)});
+    const a=A.arrows[0];
+    if(a&&a.x+92>=X-6){
+      const d=Math.abs(a.y-y);const pts=d<13?3:d<26?2:d<54?1:0;
+      A.score+=pts;A.pops.push({x:X,y,txt:pts?'+'+pts+(pts===3?' Bug fixed!':''):'Miss',life:50});
+      if(pts)A.bug=(A.bug+1+Math.floor(Math.random()*(BUGS.length-1)))%BUGS.length;
+      A.arrows=[];aHud();
+      if(A.left===0){A.over=true;if(A.score>aBest){aBest=A.score;store.set('archery',aBest);$('#aBest').textContent='Best '+aBest}}
+    }
+    A.pops=A.pops.filter(p=>p.life-->0);A.pops.forEach(p=>{cx.globalAlpha=p.life/50;cx.font='700 24px Hind,sans-serif';cx.fillStyle='#f3d58a';cx.fillText(p.txt,p.x-60,p.y-80+(p.life-50)*.6);cx.globalAlpha=1});
+    if(A.over){cx.fillStyle='rgba(12,10,29,.8)';cx.fillRect(0,0,W,H);cx.fillStyle='#ffe2a6';cx.textAlign='center';cx.font='40px Marcellus,serif';cx.fillText(A.t?'Score '+A.score+' / 30':'Kodanda archery',W/2,H/2-10);cx.font='600 20px Hind,sans-serif';cx.fillText('Tap to '+(A.t?'play again':'start'),W/2,H/2+30)}
+  }
+  requestAnimationFrame(aFrame);
+}
+requestAnimationFrame(aFrame);
+
+/* ===== Game 2: Build the Setu ===== */
+const STAGES=['Code','Commit','Build','Unit test','Scan','Push image','Deploy','Monitor'];
+let S={next:0,miss:0,t0:0,timer:null};let sBest=store.get('setu',null);
+const fmt=s=>s.toFixed(1)+'s';
+$('#sBest').textContent='Best '+(sBest?fmt(sBest):'—');
+function sStart(){
+  clearInterval(S.timer);S={next:0,miss:0,t0:0,timer:null};
+  $('#bridge').innerHTML='';$('#sMiss').textContent='Slips 0';$('#sTime').textContent='Time 0.0s';
+  $('#sMsg').textContent='Lay the stones of a CI/CD pipeline in the right order to reach Lanka.';
+  const sh=STAGES.map((s,i)=>[Math.random(),s,i]).sort((a,b)=>a[0]-b[0]);
+  $('#pile').innerHTML=sh.map(([,s,i])=>`<button data-i="${i}">${esc(s)}</button>`).join('');
+}
+$('#pile').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(!S.t0){S.t0=performance.now();S.timer=setInterval(()=>$('#sTime').textContent='Time '+fmt((performance.now()-S.t0)/1000),100)}
+  if(+b.dataset.i===S.next){
+    S.next++;b.disabled=true;const s=document.createElement('span');s.textContent=b.textContent;$('#bridge').append(s);
+    if(S.next===STAGES.length){clearInterval(S.timer);const t=(performance.now()-S.t0)/1000+S.miss*2;
+      $('#sTime').textContent='Time '+fmt(t);
+      $('#sMsg').textContent=`The Setu is complete — ${fmt(t)} including ${S.miss} slip${S.miss===1?'':'s'} (+2s each). You reached Lanka!`;
+      if(!sBest||t<sBest){sBest=t;store.set('setu',t);$('#sBest').textContent='Best '+fmt(t)}}
+  }else{S.miss++;$('#sMiss').textContent='Slips '+S.miss;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#sMsg').textContent=`That stone sinks — what comes after “${STAGES[S.next-1]||'the start'}”?`}
+});
+$('#sStart').addEventListener('click',sStart);sStart();
+
+/* ===== Game 3: Catch the golden deer ===== */
+const DEER='<svg viewBox="0 0 64 64"><path d="M20 22c-4-6-2-12 0-14m0 6c-3-1-5-3-6-6m30 14c4-6 2-12 0-14m0 6c3-1 5-3 6-6" stroke="#f6c453" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="27" rx="9" ry="8" fill="#e3a21a"/><path d="M16 40c0-7 7-11 16-11s16 4 16 11v4H16z" fill="#e3a21a"/><path d="M19 44v12m6-12v12m14-12v12m6-12v12" stroke="#b97a0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="38" r="2" fill="#fff6d0"/><circle cx="32" cy="35" r="2" fill="#fff6d0"/><circle cx="40" cy="39" r="2" fill="#fff6d0"/><circle cx="29" cy="25" r="1.6" fill="#3a0b04"/><circle cx="35" cy="25" r="1.6" fill="#3a0b04"/></svg>';
+const BUSH='<svg viewBox="0 0 64 64"><circle cx="22" cy="40" r="14" fill="#2f7a44"/><circle cx="42" cy="40" r="14" fill="#2a6f3d"/><circle cx="32" cy="30" r="15" fill="#3a8c50"/></svg>';
+const forest=$('#forest');forest.innerHTML=Array.from({length:9},(_,i)=>`<button aria-label="Bush ${i+1}" data-c="${i}">${BUSH}</button>`).join('');
+let D={on:false,score:0,cell:-1,left:30,tick:null,pop:null};let dBest=store.get('deer',0);$('#dBest').textContent='Best '+dBest;
+const cells=[...forest.children];
+function hideDeer(){if(D.cell>=0)cells[D.cell].innerHTML=BUSH;D.cell=-1}
+function showDeer(){hideDeer();if(!D.on)return;let c;do c=Math.floor(Math.random()*9);while(c===D.last);D.last=c;D.cell=c;cells[c].innerHTML=DEER;
+  const stay=Math.max(520,1000-D.score*25);D.pop=setTimeout(()=>{hideDeer();D.pop=setTimeout(showDeer,180+Math.random()*300)},stay)}
+function dStart(){clearInterval(D.tick);clearTimeout(D.pop);hideDeer();D={on:true,score:0,cell:-1,left:30,tick:null,pop:null};
+  $('#dScore').textContent='Caught 0';$('#dTime').textContent='30s';$('#dMsg').textContent='Watch the bushes…';
+  D.tick=setInterval(()=>{D.left--;$('#dTime').textContent=D.left+'s';if(D.left<=0)dEnd()},1000);showDeer()}
+function dEnd(){D.on=false;clearInterval(D.tick);clearTimeout(D.pop);hideDeer();
+  $('#dMsg').textContent=`Time! You caught the golden deer ${D.score} time${D.score===1?'':'s'}. Maricha could not fool you.`;
+  if(D.score>dBest){dBest=D.score;store.set('deer',dBest);$('#dBest').textContent='Best '+dBest}}
+forest.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D.on)return;
+  if(+b.dataset.c===D.cell){D.score++;$('#dScore').textContent='Caught '+D.score;clearTimeout(D.pop);hideDeer();D.pop=setTimeout(showDeer,250)}
+  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}});
+$('#dStart').addEventListener('click',dStart);
+}
+</script>
+</body>
+</html>
